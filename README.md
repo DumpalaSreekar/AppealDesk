@@ -32,8 +32,6 @@ When you save, the app adds a new denial card (next free id, `D-206`, `D-207`, â
 
 ## How memory works
 
-![AppealDesk flow](docs/architecture.txt)
-
 *(text diagram: see `docs/architecture.txt`)*
 
 - **One bank per clinic:** the bank id is `nova-clinic-hyderabad`. Every memory read and write uses that bank id. Two clinics can never see each other's history.
