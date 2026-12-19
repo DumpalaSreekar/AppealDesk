@@ -1,0 +1,34 @@
+AppealDesk flow
+===============
+
+  denied claim (payer, reason, service, billed amount, denial text)
+        |
+        v
+  Hindsight recall  ── bank: nova-clinic-hyderabad
+        |               tags: payer:<key>, reason:<key>   (all_strict)
+        v
+  recalled facts grouped by case_id  ->  past appeals
+        |
+        v
+  playbook: wins / losses per argument, per document  +  dead ends
+        |
+        v
+  plan: main argument + documents to enclose
+        |
+        v
+  Groq (openai/gpt-oss-120b) writes the appeal letter from the plan
+        |
+        v
+  human sends the appeal
+        |
+        v
+  result: paid / rejected  ──►  Hindsight retain  (document_id: live-<denial id>)
+        |                                         tags: payer:<key>, reason:<key>, outcome:<result>
+        +──► next recall includes it, so the playbook changes
+
+Memory document (one per appeal)
+  content   natural-language summary of the appeal (Hindsight extracts facts)
+  context   "Past appeal AP-107 | Niva Bupa | notes_missing | paid"
+  tags      past-appeal | payer:niva-bupa | reason:notes_missing | outcome:paid
+  metadata  source, case_id, payer_key, reason_key, outcome, paid_amount,
+            billed_amount, argument_keys, doc_keys, service, appeal_date

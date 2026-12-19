@@ -1,0 +1,264 @@
+{
+  "clinic": {
+    "name": "Nova Clinic",
+    "city": "Hyderabad",
+    "bank_id": "nova-clinic-hyderabad",
+    "tagline": "Insurance appeal desk"
+  },
+  "payers": {
+    "star-health": "Star Health",
+    "niva-bupa": "Niva Bupa",
+    "icici-lombard": "ICICI Lombard"
+  },
+  "reasons": {
+    "preauth_missing": {
+      "label": "Pre-authorisation not on file",
+      "short": "Pre-auth missing",
+      "desc": "The payer says no pre-authorisation is on record for this admission or package."
+    },
+    "notes_missing": {
+      "label": "Session notes not attached",
+      "short": "Notes missing",
+      "desc": "The payer says the claim did not include the session or procedure notes."
+    },
+    "code_mismatch": {
+      "label": "Diagnosis code mismatch",
+      "short": "Code mismatch",
+      "desc": "The diagnosis code on the claim does not match the prescription."
+    },
+    "late_filing": {
+      "label": "Filed after 30-day limit",
+      "short": "Late filing",
+      "desc": "The claim reached the payer after the 30-day filing limit."
+    },
+    "tariff_mismatch": {
+      "label": "Above agreed package rate",
+      "short": "Tariff mismatch",
+      "desc": "The payer says the billed amount is higher than the agreed package rate."
+    },
+    "other": {
+      "label": "Other reason (from the payer's note)",
+      "short": "Other reason",
+      "desc": "The payer gave a reason that does not fit the usual types. Use the exact words of the payer's note."
+    }
+  },
+  "arguments": {
+    "phone_preauth_ref": {
+      "label": "Call reference for phone approval",
+      "detail": "Show that the pre-authorisation was approved by phone and give the call reference number.",
+      "good": true
+    },
+    "doctor_correction_letter": {
+      "label": "Doctor's correction letter for the code",
+      "detail": "Ask the treating doctor for a signed correction letter with the right diagnosis code.",
+      "good": true
+    },
+    "signed_session_notes": {
+      "label": "Session notes signed by the therapist",
+      "detail": "Attach the session notes signed by the treating therapist for each visit.",
+      "good": true
+    },
+    "agreed_rate_sheet": {
+      "label": "Signed package rate sheet",
+      "detail": "Attach the signed package rate sheet and cite the agreed rate clause.",
+      "good": true
+    },
+    "portal_outage_proof": {
+      "label": "Proof of payer portal outage",
+      "detail": "Attach the portal error screenshot and the payer's ticket number.",
+      "good": true
+    },
+    "generic_urgency": {
+      "label": "Generic urgency claim",
+      "detail": "Say the treatment was urgent or the code was correct, with no proof.",
+      "good": false
+    },
+    "notes_later": {
+      "label": "Promise notes later",
+      "detail": "Send the invoice now and say the notes will follow later.",
+      "good": false
+    },
+    "market_rate": {
+      "label": "Market-rate comparison",
+      "detail": "Argue that the bill is fair compared with market rates, with no rate sheet.",
+      "good": false
+    },
+    "policy_copy_only": {
+      "label": "Policy copy and invoice only",
+      "detail": "Send only the policy copy and the invoice, with no supporting papers.",
+      "good": false
+    },
+    "busy_clinic": {
+      "label": "Busy clinic excuse",
+      "detail": "Say the clinic was busy and filed late by mistake.",
+      "good": false
+    },
+    "note_specific_review": {
+      "label": "Point-by-point reply to the payer's note",
+      "detail": "Answer each point in the payer's denial note plainly, ask for a fresh review, and enclose the papers that support the claim. Do not invent policy terms or proof.",
+      "good": true
+    }
+  },
+  "documents": {
+    "discharge_summary": "Discharge summary",
+    "call_reference_note": "Call reference note",
+    "admission_record": "Admission record",
+    "doctor_correction_letter": "Doctor's correction letter",
+    "session_notes": "Signed session notes",
+    "attendance_sheet": "Attendance sheet",
+    "prescription": "Prescription",
+    "rate_sheet": "Signed rate sheet",
+    "portal_error_screenshot": "Portal error screenshot",
+    "filing_ticket": "Payer ticket number",
+    "invoice": "Invoice",
+    "policy_copy": "Policy copy"
+  },
+  "past_appeals": [
+    {
+      "id": "AP-101", "payer_key": "star-health", "reason_key": "preauth_missing",
+      "service": "Knee physiotherapy package", "billed_amount": 24000, "paid_amount": 24000,
+      "outcome": "paid", "appeal_date": "2026-06-12", "argument_key": "phone_preauth_ref",
+      "doc_keys": ["discharge_summary", "call_reference_note", "admission_record"]
+    },
+    {
+      "id": "AP-102", "payer_key": "star-health", "reason_key": "preauth_missing",
+      "service": "Knee physiotherapy package", "billed_amount": 21500, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-07-03", "argument_key": "generic_urgency",
+      "doc_keys": ["invoice", "policy_copy"]
+    },
+    {
+      "id": "AP-103", "payer_key": "star-health", "reason_key": "preauth_missing",
+      "service": "Knee physiotherapy package", "billed_amount": 26000, "paid_amount": 26000,
+      "outcome": "paid", "appeal_date": "2026-08-19", "argument_key": "phone_preauth_ref",
+      "doc_keys": ["discharge_summary", "call_reference_note"]
+    },
+    {
+      "id": "AP-104", "payer_key": "star-health", "reason_key": "notes_missing",
+      "service": "Day-care physiotherapy (6 sessions)", "billed_amount": 18000, "paid_amount": 18000,
+      "outcome": "paid", "appeal_date": "2026-05-22", "argument_key": "signed_session_notes",
+      "doc_keys": ["session_notes", "prescription"]
+    },
+    {
+      "id": "AP-105", "payer_key": "star-health", "reason_key": "code_mismatch",
+      "service": "Shoulder physiotherapy package", "billed_amount": 27500, "paid_amount": 27500,
+      "outcome": "paid", "appeal_date": "2026-09-02", "argument_key": "doctor_correction_letter",
+      "doc_keys": ["doctor_correction_letter", "prescription"]
+    },
+    {
+      "id": "AP-106", "payer_key": "star-health", "reason_key": "code_mismatch",
+      "service": "Shoulder physiotherapy package", "billed_amount": 26000, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-08-08", "argument_key": "generic_urgency",
+      "doc_keys": ["invoice"]
+    },
+    {
+      "id": "AP-118", "payer_key": "star-health", "reason_key": "tariff_mismatch",
+      "service": "Knee physiotherapy package", "billed_amount": 23000, "paid_amount": 23000,
+      "outcome": "paid", "appeal_date": "2026-09-21", "argument_key": "agreed_rate_sheet",
+      "doc_keys": ["rate_sheet", "invoice"]
+    },
+    {
+      "id": "AP-107", "payer_key": "niva-bupa", "reason_key": "notes_missing",
+      "service": "Neuro physiotherapy package", "billed_amount": 31000, "paid_amount": 31000,
+      "outcome": "paid", "appeal_date": "2026-06-27", "argument_key": "signed_session_notes",
+      "doc_keys": ["session_notes", "prescription", "discharge_summary"]
+    },
+    {
+      "id": "AP-108", "payer_key": "niva-bupa", "reason_key": "notes_missing",
+      "service": "Neuro physiotherapy package", "billed_amount": 29000, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-07-15", "argument_key": "notes_later",
+      "doc_keys": ["invoice"]
+    },
+    {
+      "id": "AP-109", "payer_key": "niva-bupa", "reason_key": "notes_missing",
+      "service": "Neuro physiotherapy package", "billed_amount": 30000, "paid_amount": 30000,
+      "outcome": "paid", "appeal_date": "2026-09-10", "argument_key": "signed_session_notes",
+      "doc_keys": ["session_notes", "attendance_sheet"]
+    },
+    {
+      "id": "AP-110", "payer_key": "niva-bupa", "reason_key": "late_filing",
+      "service": "Post-surgery rehab package", "billed_amount": 42000, "paid_amount": 42000,
+      "outcome": "paid", "appeal_date": "2026-05-30", "argument_key": "portal_outage_proof",
+      "doc_keys": ["portal_error_screenshot", "filing_ticket"]
+    },
+    {
+      "id": "AP-111", "payer_key": "niva-bupa", "reason_key": "late_filing",
+      "service": "Post-surgery rehab package", "billed_amount": 39000, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-08-21", "argument_key": "busy_clinic",
+      "doc_keys": ["invoice"]
+    },
+    {
+      "id": "AP-112", "payer_key": "niva-bupa", "reason_key": "tariff_mismatch",
+      "service": "Knee replacement rehab package", "billed_amount": 48000, "paid_amount": 48000,
+      "outcome": "paid", "appeal_date": "2026-09-18", "argument_key": "agreed_rate_sheet",
+      "doc_keys": ["rate_sheet", "invoice"]
+    },
+    {
+      "id": "AP-113", "payer_key": "icici-lombard", "reason_key": "tariff_mismatch",
+      "service": "Spine physiotherapy package", "billed_amount": 36000, "paid_amount": 36000,
+      "outcome": "paid", "appeal_date": "2026-07-09", "argument_key": "agreed_rate_sheet",
+      "doc_keys": ["rate_sheet", "invoice"]
+    },
+    {
+      "id": "AP-114", "payer_key": "icici-lombard", "reason_key": "tariff_mismatch",
+      "service": "Spine physiotherapy package", "billed_amount": 34000, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-08-14", "argument_key": "market_rate",
+      "doc_keys": ["invoice"]
+    },
+    {
+      "id": "AP-115", "payer_key": "icici-lombard", "reason_key": "preauth_missing",
+      "service": "Day-care physiotherapy (2 visits)", "billed_amount": 12000, "paid_amount": 12000,
+      "outcome": "paid", "appeal_date": "2026-09-25", "argument_key": "phone_preauth_ref",
+      "doc_keys": ["call_reference_note"]
+    },
+    {
+      "id": "AP-116", "payer_key": "icici-lombard", "reason_key": "code_mismatch",
+      "service": "Hip physiotherapy package", "billed_amount": 33000, "paid_amount": 33000,
+      "outcome": "paid", "appeal_date": "2026-07-05", "argument_key": "doctor_correction_letter",
+      "doc_keys": ["doctor_correction_letter"]
+    },
+    {
+      "id": "AP-117", "payer_key": "icici-lombard", "reason_key": "code_mismatch",
+      "service": "Hip physiotherapy package", "billed_amount": 32000, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-08-29", "argument_key": "generic_urgency",
+      "doc_keys": ["invoice"]
+    },
+    {
+      "id": "AP-119", "payer_key": "icici-lombard", "reason_key": "late_filing",
+      "service": "Post-surgery rehab package", "billed_amount": 35000, "paid_amount": 0,
+      "outcome": "rejected", "appeal_date": "2026-09-30", "argument_key": "busy_clinic",
+      "doc_keys": ["invoice"]
+    }
+  ],
+  "denials": [
+    {
+      "id": "D-201", "claim_no": "NB-8841-26", "patient": "Meera Rao", "payer_key": "niva-bupa",
+      "reason_key": "notes_missing", "service": "Neuro physiotherapy package", "billed_amount": 31500,
+      "denied_on": "2026-12-10",
+      "denial_text": "Claim NB-8841-26 for Neuro physiotherapy package (INR 31,500) is denied. Reason: session notes were not attached to the claim. You may file an appeal with supporting documents within 15 days."
+    },
+    {
+      "id": "D-202", "claim_no": "SH-5532-26", "patient": "Arjun Mehta", "payer_key": "star-health",
+      "reason_key": "preauth_missing", "service": "Knee physiotherapy package", "billed_amount": 25000,
+      "denied_on": "2026-12-12",
+      "denial_text": "Claim SH-5532-26 for Knee physiotherapy package (INR 25,000) is denied. Reason: pre-authorisation is not on file for this admission. Please file an appeal with the pre-authorisation details."
+    },
+    {
+      "id": "D-203", "claim_no": "IL-7710-26", "patient": "Kavya Reddy", "payer_key": "icici-lombard",
+      "reason_key": "tariff_mismatch", "service": "Spine physiotherapy package", "billed_amount": 37000,
+      "denied_on": "2026-12-13",
+      "denial_text": "Claim IL-7710-26 for Spine physiotherapy package (INR 37,000) is denied. Reason: billed amount is above the agreed package rate. We will pay the package rate only if the signed agreement is submitted."
+    },
+    {
+      "id": "D-204", "claim_no": "SH-5590-26", "patient": "Imran Qureshi", "payer_key": "star-health",
+      "reason_key": "code_mismatch", "service": "Shoulder physiotherapy package", "billed_amount": 28000,
+      "denied_on": "2026-12-14",
+      "denial_text": "Claim SH-5590-26 for Shoulder physiotherapy package (INR 28,000) is denied. Reason: diagnosis code on the claim does not match the prescription. Please clarify with a supporting document."
+    },
+    {
+      "id": "D-205", "claim_no": "NB-8867-26", "patient": "Lakshmi Devi", "payer_key": "niva-bupa",
+      "reason_key": "late_filing", "service": "Post-surgery rehab package", "billed_amount": 41000,
+      "denied_on": "2026-12-15",
+      "denial_text": "Claim NB-8867-26 for Post-surgery rehab package (INR 41,000) is denied. Reason: claim received after the 30-day filing limit. No extension was requested."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppealDesk · Memory that wins insurance appeals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <div class="brand-name">Appeal<span>Desk</span></div>
+          <div class="brand-sub" id="clinic-line">Nova Clinic · Hyderabad</div>
+        </div>
+      </div>
+      <div class="top-pills">
+        <button type="button" class="help-btn" id="guide-btn">How to use</button>
+        <span class="pill" id="memory-pill"><span class="dot"></span><span>Memory</span></span>
+        <span class="pill pill-ghost" id="llm-pill">Model</span>
+      </div>
+    </header>
+
+    <section class="guide" id="guide" aria-label="What this app does and how to use it">
+      <div class="guide-main">
+        <div class="eyebrow accent">What this app does</div>
+        <h1 class="guide-title">AppealDesk writes insurance appeal letters from the appeals that won before.</h1>
+        <p class="guide-sub">A clinic records each denied claim as paid or rejected. Hindsight memory keeps those results. When a similar denial arrives, the app recalls the past appeals, shows the argument and papers that worked, and drafts the letter around them.</p>
+      </div>
+      <ol class="guide-steps">
+        <li><span class="step-n">1</span><div class="gs-text"><b>Pick or add a denied claim</b><span>Choose a card in the inbox on the left, or click “Add a denial note” to paste a new one. Meera Rao's claim is selected to start.</span></div></li>
+        <li><span class="step-n">2</span><div class="gs-text"><b>Read the playbook from memory</b><span>It shows how many similar appeals were paid, the winning argument, and the papers to attach.</span></div></li>
+        <li><span class="step-n">3</span><div class="gs-text"><b>Save the payer's reply</b><span>Click “Mark as paid” or “Mark as rejected”. The app saves this to memory and the playbook updates for the next appeal.</span></div></li>
+      </ol>
+      <div class="guide-actions">
+        <button type="button" class="btn ghost" id="guide-hide">Hide guide</button>
+      </div>
+    </section>
+
+    <div class="guide-compact" id="guide-compact" hidden>
+      <span><b>AppealDesk</b> writes appeal letters from past appeals that won. Pick a claim on the left, read the playbook, then save the payer's reply.</span>
+      <button type="button" class="link-btn" id="guide-show">Show guide</button>
+    </div>
+
+    <main class="layout">
+      <aside class="inbox-col" aria-label="Denial inbox">
+        <div class="col-head">
+          <h2><span class="col-step">1</span>Denial inbox</h2>
+          <span class="count" id="inbox-count">…</span>
+        </div>
+        <button type="button" class="add-denial-btn" id="add-denial-btn"><span aria-hidden="true">＋</span> Add a denial note</button>
+        <div id="denial-list" class="denial-list"></div>
+        <section class="side-card" aria-label="Session results">
+          <div class="eyebrow">This session</div>
+          <div class="stat-grid">
+            <div><div class="stat-num" id="stat-won">0</div><div class="stat-label">Paid</div></div>
+            <div><div class="stat-num" id="stat-lost">0</div><div class="stat-label">Rejected</div></div>
+          </div>
+          <div class="recovered-row"><span>Recovered</span><strong id="stat-recovered">₹0</strong></div>
+        </section>
+      </aside>
+
+      <section class="work-col" id="work-col" aria-live="polite">
+        <div class="card loading-card"><span class="spinner"></span><div><b>Opening the appeal desk…</b><span>One moment.</span></div></div>
+      </section>
+
+      <aside class="memory-col" aria-label="Memory used">
+        <div id="memory-panel" class="memory-panel"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>AppealDesk demo · All names, claims and amounts are fictional.</span>
+      <button type="button" class="link-btn" id="reset-btn">Reset demo</button>
+    </footer>
+  </div>
+  <div class="modal" id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="help-close" aria-label="Close the guide">×</button>
+      <div class="eyebrow accent">How to use AppealDesk</div>
+      <h2 id="help-title">Watch memory change the letter.</h2>
+      <p class="modal-lead">This is a demo desk for a small clinic called Nova Clinic. It gets insurance claim denials. AppealDesk helps the clinic write an appeal letter for each one. The app reads the clinic's past appeals from Hindsight memory before it writes.</p>
+      <ol class="modal-steps">
+        <li><b>Pick a denied claim on the left, or add one.</b> Start with Meera Rao (₹31,500, Niva Bupa). To try your own case, click “Add a denial note”, paste the payer's message and press “Add to inbox and write draft”. The app reads the reason from the note, recalls past appeals for that payer and reason, and writes a letter that answers the note. A new denial is kept until “Reset demo”.</li>
+        <li><b>Read the playbook.</b> It shows how earlier appeals with the same payer and reason ended (for example “2 of 3 paid”), which argument won, and which papers to attach.</li>
+        <li><b>Compare memory on and off.</b> Use the switch in the middle column. With memory off, the same model writes from the denial text only. It gets no playbook and no past appeals. The right column shows what memory returned.</li>
+        <li><b>Save the payer's reply.</b> Click “Mark as paid” or “Mark as rejected”. The app saves the result to memory. Watch the playbook change from 2 of 3 to 3 of 4 (75%) for Meera Rao. One denial can be saved only once.</li>
+        <li><b>Start again.</b> “Reset demo” at the bottom reloads the 19 past appeals and clears saved replies.</li>
+      </ol>
+      <div class="modal-terms">
+        <div><b>Playbook</b><span>The record of what won and what failed for this payer and reason, built from recalled appeals.</span></div>
+        <div><b>Memory bank</b><span>The clinic's own store of past appeals in Hindsight Cloud, with tags for payer, reason and result.</span></div>
+      </div>
+      <p class="modal-note">All names, claims and amounts on this page are fictional. Letters are written by a language model from the plan that memory gives it.</p>
+    </div>
+  </div>
+  <div class="modal" id="add-modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal-card add-card">
+      <button type="button" class="modal-close" id="add-close" aria-label="Close the form">×</button>
+      <div class="eyebrow accent">Add a new denial</div>
+      <h2 id="add-title">Paste a new denial note.</h2>
+      <p class="modal-lead">Paste the payer's message. The app reads the reason from the note, recalls past appeals for that payer and reason, and writes a letter that answers this exact note.</p>
+      <form id="add-form" novalidate>
+        <label class="field">
+          <span>Payer's denial note <em>required</em></span>
+          <textarea id="add-note" rows="4" placeholder="Example: Claim SH-6102-26 for Knee physiotherapy package (INR 28,000) is denied. Reason: pre-authorisation is not on file, though approval was given by phone on 2 Dec. Reference: call 98450-11223." required></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field"><span>Payer</span>
+            <select id="add-payer">
+              <option value="star-health">Star Health</option>
+              <option value="niva-bupa">Niva Bupa</option>
+              <option value="icici-lombard">ICICI Lombard</option>
+            </select>
+          </label>
+          <label class="field"><span>Reason</span>
+            <select id="add-reason">
+              <option value="auto">Read from the note (recommended)</option>
+              <option value="preauth_missing">Pre-authorisation not on file</option>
+              <option value="notes_missing">Session notes not attached</option>
+              <option value="code_mismatch">Diagnosis code mismatch</option>
+              <option value="late_filing">Filed after 30-day limit</option>
+              <option value="tariff_mismatch">Above agreed package rate</option>
+              <option value="other">Other reason</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row three">
+          <label class="field"><span>Patient <em>optional</em></span><input id="add-patient" type="text" placeholder="From the note or leave blank" autocomplete="off"></label>
+          <label class="field"><span>Service <em>optional</em></span><input id="add-service" type="text" placeholder="e.g. Knee physiotherapy" autocomplete="off"></label>
+          <label class="field"><span>Billed (₹) <em>optional</em></span><input id="add-amount" type="number" min="0" step="1" placeholder="Read from the note"></label>
+        </div>
+        <p class="form-error" id="add-error" hidden></p>
+        <div class="add-actions">
+          <button type="submit" class="btn paid" id="add-submit">Add to inbox and write draft</button>
+          <button type="button" class="btn ghost" id="add-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

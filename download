@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+server.log
+server.pid
+.venv/
+data/state.json
+data/local_memory.json
+data/.seed.json
