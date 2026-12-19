@@ -8,14 +8,6 @@ Built with **Hindsight** (memory), **Groq** (`openai/gpt-oss-120b`, writing), **
 
 All names, claims and amounts in this repository are fictional.
 
-## Screenshots
-
-| Memory ON: playbook + draft | Memory OFF: same model, no history | After "Mark as paid": playbook learns |
-| --- | --- | --- |
-| ![Memory ON](files/appealdesk-desktop.png) | ![Memory OFF](files/appealdesk-memory-off.png) | ![After paid](files/appealdesk-after-paid.png) |
-
-More screenshots: [Add a denial note: the form](files/add-denial-form.png) · [a new denial and its plan](files/add-denial-result.png) · [the form on a phone](files/add-denial-mobile.png).
-
 ## The 60-second demo
 
 1. Open the app. The denial inbox has 5 open denials. The first is **Meera Rao**, claim `NB-8841-26`, Niva Bupa, ₹31,500, denied because session notes were not attached.
